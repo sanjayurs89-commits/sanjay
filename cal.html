@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Calculator</title>
+</head>
+
+<body>
+
+<h1>Love Calculator</h1>
+
+<input type="text" id="name1" placeholder="Your Name"><br><br>
+<input type="text" id="name2" placeholder="Partner Name"><br><br>
+
+<button onclick="calculatelove()">Calculate Love</button>
+
+<div id="result"></div>
+
+<script>
+
+function calculatelove(){
+
+    var name1 = document.getElementById("name1").value;
+    var name2 = document.getElementById("name2").value;
+
+    if(name1=="" || name2==""){
+        alert("Please enter both names");
+        return;
+    }
+
+    var lovescore = Math.floor(Math.random()*100)+1;
+
+    document.getElementById("result").innerHTML =
+    name1 + " ❤ " + name2 + " = " + lovescore + "% Love";
+if(lovescore > 90){
+    alert("Perfect Match ❤️");
+}else if(lovescore > 70){
+    alert("Great Couple 😍");
+}else if(lovescore > 50){
+    alert("Could work 🙂");
+}else{
+    alert("Better stay friends 😅");
+}
+}
+
+</script>
+
+</body>
+</html>
